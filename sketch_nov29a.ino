@@ -19,8 +19,7 @@ int current_digit = 0;
 unsigned long last_time = 0;  //unit is ms
 unsigned long current_time;
 unsigned long lastTick = 0;
-int mm = 0, ss = 0;    // 初始时间，自己设定
-bool display = false;  //dispaly the tenth in 0 or nothing
+int mm = 0, ss = 0;  // 初始时间，自己设定
 
 void updateClock() {
   while (millis() - lastTick >= 1000) {
@@ -33,11 +32,9 @@ void updateClock() {
     if (mm == 60) {
       mm = 0;
       ss = 60;
-      display = false;
     }
   }
 }
-
 
 void loop() {
   current_time = millis();
@@ -53,17 +50,13 @@ void loop() {
     if (current_digit == 1) {
       digitalWrite(pin[7], 1);
     }
-
-    if (ss >= 10) {
-      display = true;
-    }
-    if (current_digit == 0 && mm >= 10) {  //A1
+    if (current_digit == 0) {  //A1
       deal(leddata[mm / 10]);
-    } else if (current_digit == 1 && mm >= 1) {
-      deal(leddata[mm % 10]);                            //取余
-    } else if (current_digit == 2 && display == true) {  //
+    } else if (current_digit == 1) {
+      deal(leddata[mm % 10]);
+    } else if (current_digit == 2) {
       deal(leddata[ss / 10]);
-    } else if (current_digit == 3) {
+    } else {
       deal(leddata[ss % 10]);
     }
 
@@ -73,4 +66,3 @@ void loop() {
     }
   }
 }
-
